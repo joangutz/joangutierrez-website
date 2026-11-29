@@ -4,8 +4,7 @@
  * to be updated by her; the images are from her Google Drive folders, in
  * /assets/portfolio/<slug>/01.jpg, 02.jpg… in the order shown.
  *
- * TODO-JOAN: sharper originals for these (the Drive copies are ~550px wide);
- * the rest of the Empty Contents covers (23 of 30 shown) to come.
+ * TODO-JOAN: sharper originals for these (the Drive copies are ~550px wide).
  *
  * `tint` is the work's own colour (r g b), which the index page's ground
  * takes on, gently, while the work is in focus.
@@ -99,13 +98,13 @@ export const works: Work[] = [
     materials: 'Cicada wings, hair, needles, thread, sand',
   },
   {
-    // 11/29: 45 photographs (23 of the 30 book covers, each closed then open;
-    // Himalaya-Tigers closed only, its open spread to come)
+    // 11/29: all 30 book covers, 60 photographs, each closed then open,
+    // from the client's smaller files; text from her Format page.
     // from the client's smaller files; text from her Format page.
     slug: 'empty-contents',
     title: 'Empty Contents',
     year: '2023',
-    count: 45,
+    count: 60,
     cover: 6,
     tint: '150 52 50',
     details: ['30 Piece Series', 'Performative Mixed-Media Collage on book covers', 'Summer 2023 · Berlin, DE', 'Various sizes'],
