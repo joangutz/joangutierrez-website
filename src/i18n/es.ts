@@ -38,7 +38,7 @@ export const es: Record<string, string> = {
   'Ways we can work together.': 'Maneras de trabajar en conjunto.', // 11/21, the client's
 
   // Home, option C (11/24): the plain line, the doorways, card lines and prices. Drafts.
-  'Somatic Sex Education · Holistic Pelvic Care™ · Consent-led Bodywork': 'Educación Sexual Somática · Holistic Pelvic Care™ · Trabajo Corporal Guiado por el Consentimiento',
+  'Somatic Coaching · Intimacy Education · Holistic Care': 'Coaching Somático · Educación Íntima · Cuidado Holístico', // 11/29, the client's line; Spanish a draft
   'You may be here because': 'Quizás estás aquí porque',
   'your body is asking for care.': 'tu cuerpo te pide cuidado.',
   'Pain and scar tissue': 'Dolor y cicatrices',
