@@ -5,7 +5,7 @@
  * /assets/portfolio/<slug>/01.jpg, 02.jpg… in the order shown.
  *
  * TODO-JOAN: sharper originals for these (the Drive copies are ~550px wide);
- * Empty Contents still to add.
+ * the rest of the Empty Contents covers (8 of 30 shown) to come.
  *
  * `tint` is the work's own colour (r g b), which the index page's ground
  * takes on, gently, while the work is in focus.
@@ -97,6 +97,19 @@ export const works: Work[] = [
     tint: '150 150 150',
     details: ['Performance Photography', 'Summer 2023 · Chicago, IL + Indiana Dunes, IN, USA'],
     materials: 'Cicada wings, hair, needles, thread, sand',
+  },
+  {
+    // 11/29: 15 photographs (8 of the 30 book covers, each closed then open)
+    // from the client's smaller files; text from her Format page.
+    slug: 'empty-contents',
+    title: 'Empty Contents',
+    year: '2023',
+    count: 15,
+    cover: 6,
+    tint: '150 52 50',
+    details: ['30 Piece Series', 'Performative Mixed-Media Collage on book covers', 'Summer 2023 · Berlin, DE', 'Various sizes'],
+    materials:
+      'Acrylic, guache, collage, tracing paper, plastic, textured cardboard, masking tape, notebook paper, ink pen drawing, oil pastel, crayon, bedroom grainy debris, on empty book covers',
   },
   {
     slug: 'librito-del-viaje',
