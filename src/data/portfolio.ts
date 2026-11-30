@@ -78,7 +78,7 @@ export const works: Work[] = [
     title: 'Face Your Erotic Innocence',
     year: '2025',
     count: 33,
-    cover: 1,
+    cover: 6, // 11/30, the client's choice: the pie on blue tiles
     tint: '186 132 92',
     details: ['33 Piece Series', 'Collage on book paper', 'Winter 2025 · Brooklyn, NY', '10 x 12 inches'],
     credits: [
