@@ -244,7 +244,7 @@ export const works: Work[] = [
     title: 'Haircut Piece Part I',
     year: '2017',
     count: 19,
-    cover: 1,
+    cover: 15, // 11/30, the client's choice: the hair in the water
     tint: '178 58 52',
     details: ['10 Day Durational + Live Performance', 'Summer 2017 · Saugatuck, MI, USA'],
     materials:
