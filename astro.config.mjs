@@ -55,6 +55,8 @@ export default defineConfig({
     '/resource/gift': to('/resources/#gift'),
     // 11/23: the portfolio's address, renamed at the client's request.
     ...oldPortfolio,
+    '/joangutierrez/artistportfolio/the-cynicism-of-nourishment': to(`${PF}/nourish-to-soothe-the-cynic/`),
+    '/es/joangutierrez/artistportfolio/the-cynicism-of-nourishment': to(`/es${PF}/nourish-to-soothe-the-cynic/`),
     '/joangutierrez': to(`${PF}/`),
     '/es/joangutierrez': to(`/es${PF}/`),
     // Inspiration and Library show on Resources once written.

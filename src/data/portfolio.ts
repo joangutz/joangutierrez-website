@@ -43,8 +43,8 @@ const chairs: Record<number, string> = {
 export const works: Work[] = [
   {
     // 11/30: her newest series, first on the index; text as she gave it.
-    slug: 'the-cynicism-of-nourishment',
-    title: 'The Cynicism of Nourishment',
+    slug: 'nourish-to-soothe-the-cynic', // 11/30, renamed (was The Cynicism of Nourishment)
+    title: 'Nourish to Soothe the Cynic',
     year: '2026',
     count: 12,
     cover: 1,
@@ -58,7 +58,7 @@ export const works: Work[] = [
     ],
   },
   {
-    // 11/30: just before The Cynicism of Nourishment in time, so listed right after it; text as she gave it.
+    // 11/30: just before Nourish to Soothe the Cynic in time, so listed right after it; text as she gave it.
     slug: 'to-the-millers-of-nebraska',
     title: 'To The Millers of Nebraska',
     year: '2026',
