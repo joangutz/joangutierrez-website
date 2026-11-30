@@ -225,6 +225,7 @@ export const es: Record<string, string> = {
 
   // The artist portfolio (11/23)
   'Artist Portfolio': 'Portafolio artístico',
+  'Work': 'Obra',
   'Materials': 'Materiales',
   'Next in Work': 'Siguiente obra',
   'about the artist': 'sobre la artista',
