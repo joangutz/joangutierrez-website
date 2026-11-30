@@ -1,21 +1,52 @@
 ---
-import { langOf, linker, translator } from '../i18n';
+import { linker, translator } from '../i18n';
 import PortfolioBar from './PortfolioBar.astro';
 
 /**
- * The portfolio's Info (11/30), after her Format site's Info page: how to
- * reach her, her practice, and who made the work's images.
+ * The portfolio's Info (11/30), after her Format site: her email, and
+ * Credits, which opens a pane (like Site Credits) holding the credits list
+ * from her Format Credits page, verbatim (11/30 screenshots).
  */
 const L = linker(Astro.url);
 const tr = translator(Astro.url);
-const es = langOf(Astro.url) === 'es';
-const credits: { role: string; names: { name: string; href?: string }[] }[] = [
-  { role: tr('All original artwork'), names: [{ name: 'Joan Gutiérrez' }] },
-  { role: tr('Photography'), names: [{ name: 'Joan Gutiérrez' }, { name: 'Camille Lacadee', href: 'https://www.camillelacadee.com' }] },
-  { role: tr('Cinematography and editing, Hanging From the Earth'), names: [{ name: 'Camille Lacadee', href: 'https://www.camillelacadee.com' }] },
-  { role: tr('Website design'), names: [{ name: 'Joan Gutiérrez' }] },
-  { role: tr('Website development'), names: [{ name: 'Stu Pender', href: 'https://beingsound.studio' }] },
+type Entry = { name: string; works: string };
+const groups: { title: string; entries: Entry[] }[] = [
+  {
+    title: 'Collaborations',
+    entries: [
+      { name: 'Sara Zalek', works: 'Painting Sitting' },
+      { name: 'Jody Hojin Kimmel Sensei', works: 'Brush n Scroll' },
+      { name: 'Anna Claire Barlow', works: 'A Cicada’s Cycle' },
+    ],
+  },
+  {
+    title: 'Performance Documentation',
+    entries: [
+      { name: 'Camille Lacadee', works: 'Hanging From the Earth' },
+      { name: 'Scrap Kyuko Wrenn', works: 'Haircut Piece Part II' },
+      { name: 'Hokyu JL Aronson', works: 'Mother’s Silence' },
+      { name: 'Rosalba Breazeale', works: 'Haircut Piece Part I' },
+      { name: 'JI Yang', works: 'La Hija del Lechero. Homepage Tamarin' },
+      { name: 'Egon Schiele', works: 'Wild Thing' },
+    ],
+  },
+  {
+    title: 'Visual Art Documentation',
+    entries: [
+      { name: 'Matt Wenc', works: 'Librito del Viaje. Innocent Resilience. Harlem Series. Earth Juice (2 pieces). Brush n Scroll' },
+      { name: 'Robert Hansen-Sturm', works: 'Raw. Earth Juice (grey background)' },
+      { name: 'Brian Wancho', works: 'Empty Contents' },
+    ],
+  },
+  {
+    title: 'About Page Photography',
+    entries: [
+      { name: 'David Jennings', works: '4 images' },
+      { name: 'Anna Claire Barlow', works: 'Headshot' },
+    ],
+  },
 ];
+const uid = `pi-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 <article class="pi" data-pi data-portfolio>
@@ -24,31 +55,29 @@ const credits: { role: string; names: { name: string; href?: string }[] }[] = [
     <a class="pi-back" href={L('/joangutierrez/artistportfolio/')} aria-label={tr('Artist Portfolio')}><svg viewBox="0 0 64 12" width="64" height="12" aria-hidden="true"><path d="M63 6H1.5M7 1 1.5 6 7 11" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h1 class="visually-hidden">Info · Joan Gutiérrez</h1>
 
-    <section class="pi-block">
-      <h2 class="pi-label">{tr('Contact')}</h2>
-      <p><a href="mailto:joankgutz@gmail.com">joankgutz@gmail.com</a></p>
-      <p><a href={L('/')}>{es ? 'Mi práctica de sexología somática · Ma Somatrix' : 'My somatic sexology practice · Ma Somatrix'}</a></p>
-    </section>
-
-    <section class="pi-block">
-      <h2 class="pi-label">{tr('Credits')}</h2>
-      <dl class="pi-credits">
-        {credits.map((c) => (
-          <div>
-            <dt>{c.role}</dt>
-            <dd>
-              {c.names.map((n, k) => (
-                <>
-                  {k > 0 && ' & '}
-                  {n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer">{n.name}</a> : n.name}
-                </>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <p class="pi-line">{tr('Email')} <a href="mailto:joankgutz@gmail.com">joankgutz@gmail.com</a></p>
+    <p class="pi-line"><button type="button" class="pi-open" data-pi-open aria-controls={uid} aria-haspopup="dialog">{tr('Credits')}</button></p>
   </div>
+
+  <dialog class="pi-pane" id={uid} data-pi-pane aria-label={tr('Credits')}>
+    <button type="button" class="pi-close" data-pi-close aria-label={tr('Close')}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3 L13 13 M13 3 L3 13" /></svg>
+    </button>
+    <p class="pi-title">{tr('Credits')}</p>
+    {groups.map((g) => (
+      <section class="pi-group">
+        <h2>{g.title}</h2>
+        <dl>
+          {g.entries.map((e) => (
+            <div>
+              <dt>{e.name}</dt>
+              <dd>{e.works}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </dialog>
 </article>
 
 <style is:global>
@@ -86,52 +115,128 @@ const credits: { role: string; names: { name: string; href?: string }[] }[] = [
     overflow: visible;
   }
 
-  .pi-block + .pi-block {
-    margin-top: 3rem;
-  }
-
-  .pi-label {
+  .pi-line {
     margin: 0 0 1.1rem;
-    font-family: var(--font-label);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #8a8580;
-  }
-
-  .pi p,
-  .pi-credits {
-    margin: 0 0 0.6rem;
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 1.1rem;
+    line-height: 1.6;
   }
 
-  .pi a {
+  .pi-line a {
     color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
 
-  .pi-back {
-    text-decoration: none !important;
+  .pi-open {
+    padding: 0 0 0.1rem;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
   }
 
-  .pi-credits div + div {
-    margin-top: 0.9rem;
+  /* The pane: the same glass as Site Credits. */
+  .pi-pane {
+    width: min(30rem, calc(100vw - 2.5rem));
+    max-height: min(42rem, calc(100svh - 3rem));
+    overflow-y: auto;
+    margin: auto;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border: 0;
+    border-radius: 2px;
+    color: var(--color-bract);
+    background: rgb(var(--ch-plum) / 0.86);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 0 0 1px rgb(var(--ch-bract) / 0.2), 0 24px 60px rgb(0 0 0 / 0.3);
   }
 
-  .pi-credits dt {
+  .pi-pane::backdrop {
+    background: rgb(var(--ch-plum) / 0.35);
+  }
+
+  .pi-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .pi-close svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .pi-title {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-soft);
+    font-size: 1.4rem;
+    font-weight: 300;
+  }
+
+  .pi-group + .pi-group {
+    margin-top: 1.75rem;
+  }
+
+  .pi-group h2 {
+    margin: 0 0 0.9rem;
     font-family: var(--font-label);
-    font-size: 0.66rem;
-    letter-spacing: 0.18em;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #8a8580;
+    opacity: 0.7;
   }
 
-  .pi-credits dd {
-    margin: 0.15rem 0 0;
+  .pi-group dl {
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .pi-group dt {
+    font-family: var(--font-soft);
+    font-size: 1.12rem;
+  }
+
+  .pi-group dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.8;
   }
 </style>
+
+<script>
+  import { onPage } from '../lib/onPage';
+  onPage(() => {
+    for (const open of document.querySelectorAll<HTMLButtonElement>('[data-pi-open]')) {
+      const pane = document.getElementById(open.getAttribute('aria-controls') ?? '') as HTMLDialogElement | null;
+      if (!pane) continue;
+      open.addEventListener('click', () => pane.showModal());
+      pane.querySelector('[data-pi-close]')?.addEventListener('click', () => pane.close());
+      pane.addEventListener('click', (e) => {
+        const r = pane.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) pane.close();
+      });
+    }
+  });
+</script>
