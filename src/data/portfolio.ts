@@ -136,7 +136,7 @@ export const works: Work[] = [
     title: 'Empty Contents',
     year: '2023',
     count: 60,
-    cover: 6,
+    cover: 46, // 11/30, the client's choice: the open Himalaya-Tigers
     tint: '150 52 50',
     details: ['30 Piece Series', 'Performative Mixed-Media Collage on book covers', 'Summer 2023 · Berlin, DE', 'Various sizes'],
     materials:
