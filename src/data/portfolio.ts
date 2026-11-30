@@ -215,7 +215,7 @@ export const works: Work[] = [
     cover: 2,
     tint: '196 120 140',
     details: ['Life/Art', 'Summer 2018 – Present', 'Chicago, IL, USA', '78 x 96 inches'],
-    credits: ['In collaboration with', 'Sara Zalek'],
+    credits: ['In collaboration with', 'Sharkey (Sara) Zalek | https://www.saratonin.com'], // 11/30, the client's
   },
   {
     slug: 'haircut-piece-part-ii',

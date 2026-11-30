@@ -66,7 +66,11 @@ const nextCover = img(next.slug, next.cover);
       {w.credits && (
         <div>
           <h2 class="pw-label">{w.credits[0]}</h2>
-          {w.credits.slice(1).map((c) => <p>{c}</p>)}
+          {w.credits.slice(1).map((c) => {
+            // A credit may carry a link: "Name | https://…" (11/30).
+            const [text, href] = c.split(' | ');
+            return <p>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{text}</a> : text}</p>;
+          })}
         </div>
       )}
       {w.text && <div class="pw-text">{w.text.map((p) => <p>{p}</p>)}</div>}
@@ -269,6 +273,13 @@ const nextCover = img(next.slug, next.cover);
     font-family: var(--font-body);
     font-size: 1.02rem;
     line-height: 1.65;
+  }
+
+  .pw-notes a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .pw-text p {
