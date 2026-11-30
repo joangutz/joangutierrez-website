@@ -243,7 +243,7 @@ export const works: Work[] = [
     slug: 'haircut-piece-part-i',
     title: 'Haircut Piece Part I',
     year: '2017',
-    count: 16,
+    count: 19,
     cover: 1,
     tint: '178 58 52',
     details: ['10 Day Durational + Live Performance', 'Summer 2017 · Saugatuck, MI, USA'],
