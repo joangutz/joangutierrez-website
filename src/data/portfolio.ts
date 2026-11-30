@@ -63,7 +63,7 @@ export const works: Work[] = [
     title: 'To The Millers of Nebraska',
     year: '2026',
     count: 7,
-    cover: 1,
+    cover: 2, // 11/30, the client's choice: the white-tailed deer under blue snow
     tint: '92 128 168',
     details: ['7 Piece Series', 'Collage on book paper', 'Fall 2026 · Chicago, IL', '10.75 x 14.5 inches'],
     credits: [
