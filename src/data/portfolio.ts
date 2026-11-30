@@ -211,7 +211,7 @@ export const works: Work[] = [
     slug: 'painting-sitting',
     title: 'Painting Sitting',
     year: '2018',
-    count: 15,
+    count: 27,
     cover: 2,
     tint: '196 120 140',
     details: ['Life/Art', 'Summer 2018 – Present', 'Chicago, IL, USA', '78 x 96 inches'],
