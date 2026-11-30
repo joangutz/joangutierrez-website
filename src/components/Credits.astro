@@ -23,7 +23,7 @@ const uid = `sc-${Math.random().toString(36).slice(2, 7)}`;
 const lang = langOf(Astro.url);
 type Name = { name: string; href?: string };
 const stu: Name = { name: 'Stu Pender', href: 'https://beingsound.studio' };
-const joan: Name = { name: 'Joan Gutiérrez' };
+const joan: Name = { name: 'Joan Gutiérrez', href: 'mailto:joankgutz@gmail.com' }; // 11/30, the client's
 const mod: Name = { name: 'Mod Schwalbe Photography', href: 'https://www.modschwalbe.com' };
 const camille: Name = { name: 'Camille Lacadee', href: 'https://www.camillelacadee.com' };
 const rows: { role: string; names: Name[] }[] =
@@ -62,7 +62,9 @@ const rows: { role: string; names: Name[] }[] =
             {r.names.map((n, k) => (
               <>
                 {k > 0 && ' & '}
-                {n.href ? (
+                {n.href?.startsWith('mailto:') ? (
+                  <a href={n.href}>{n.name}</a>
+                ) : n.href ? (
                   <a href={n.href} target="_blank" rel="noopener noreferrer">
                     {n.name}<span class="visually-hidden"> {tr('(opens in a new tab)')}</span>
                   </a>
