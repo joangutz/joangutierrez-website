@@ -43,6 +43,21 @@ const chairs: Record<number, string> = {
 export const works: Work[] = [
   {
     // 11/30: her newest series, first on the index; text as she gave it.
+    slug: 'to-the-millers-of-nebraska',
+    title: 'To The Miller’s of Nebraska',
+    year: '2026',
+    count: 7,
+    cover: 1,
+    tint: '92 128 168',
+    details: ['7 Piece Series', 'Collage on book paper', 'Fall 2026 · Chicago, IL', '10.75 x 14.5 inches'],
+    credits: [
+      'Images sourced from',
+      'A special framable print issue of NEBRASKAland Magazine, Vol. 58 / No. 3 / March 1980',
+      'Published monthly by the Nebraska Game and Parks Commission',
+    ],
+  },
+  {
+    // 11/30: her newest series, first on the index; text as she gave it.
     slug: 'the-cynicism-of-nourishment',
     title: 'The Cynicism of Nourishment',
     year: '2026',
