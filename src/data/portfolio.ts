@@ -42,6 +42,22 @@ const chairs: Record<number, string> = {
 
 export const works: Work[] = [
   {
+    // 11/30: her newest series, first on the index; text as she gave it.
+    slug: 'the-cynicism-of-nourishment',
+    title: 'The Cynicism of Nourishment',
+    year: '2026',
+    count: 12,
+    cover: 1,
+    tint: '176 104 52',
+    details: ['12 Piece Series', 'Collage on book paper', 'Fall 2026 · Chicago, IL', '9.5 x 10.5 inches'],
+    credits: [
+      'Images sourced from',
+      'Cinizam Siromašnih · The Cynicism of the Poor by Mladen Stilinović',
+      'New York · Authentic Recipes Celebrating the Foods of the World',
+      'Recipes and text by Carolynn Carreño · Photographs by Quentin Bacon',
+    ],
+  },
+  {
     slug: '28-day-cycle',
     title: '28 Day Cycle',
     year: '2024',
