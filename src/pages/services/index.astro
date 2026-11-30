@@ -303,7 +303,7 @@ const catalog = {
 
       <div class="scene-close">
         <p class="scene-wish">{s.expect.wish}</p>
-        <Link variant="action" href={L('/begin/')}>{s.expect.link}</Link>
+        <Link variant="action" href={`${L('/discovery-form/')}?for=${encodeURIComponent('Liberate Your Pelvis')}`}>{s.expect.link}</Link>{/* 11/30, the client's: the Discovery Form, for Liberate Your Pelvis (was Get in Touch) */}
       </div>
     </div>
   </section>
