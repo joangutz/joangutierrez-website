@@ -9,12 +9,12 @@ import PortfolioBar from './PortfolioBar.astro';
  */
 const L = linker(Astro.url);
 const tr = translator(Astro.url);
-type Entry = { name: string; works: string };
+type Entry = { name: string; works: string; href?: string };
 const groups: { title: string; entries: Entry[] }[] = [
   {
     title: 'Collaborations',
     entries: [
-      { name: 'Sara Zalek', works: 'Painting Sitting' },
+      { name: 'Sharkey (Sara) Zalek', works: 'Painting Sitting', href: 'https://www.saratonin.com' },
       { name: 'Jody Hojin Kimmel Sensei', works: 'Brush n Scroll' },
       { name: 'Anna Claire Barlow', works: 'A Cicada’s Cycle' },
     ],
@@ -67,7 +67,7 @@ const uid = `pi-${Math.random().toString(36).slice(2, 7)}`;
         <dl>
           {g.entries.map((e) => (
             <div>
-              <dt>{e.name}</dt>
+              <dt>{e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer">{e.name}</a> : e.name}</dt>
               <dd>{e.works}</dd>
             </div>
           ))}
@@ -211,6 +211,17 @@ const uid = `pi-${Math.random().toString(36).slice(2, 7)}`;
   .pi-group dt {
     font-family: var(--font-soft);
     font-size: 1.12rem;
+  }
+
+  .pi-group a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(var(--ch-bract) / 0.45);
+  }
+
+  .pi-group a:hover,
+  .pi-group a:focus-visible {
+    border-bottom-color: currentColor;
   }
 
   .pi-group dd {
