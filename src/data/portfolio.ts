@@ -239,6 +239,19 @@ export const works: Work[] = [
     ],
   },
   {
+    // 11/30: from her images; text from her Format page (after Part II, as there).
+    slug: 'haircut-piece-part-i',
+    title: 'Haircut Piece Part I',
+    year: '2017',
+    count: 16,
+    cover: 1,
+    tint: '178 58 52',
+    details: ['10 Day Durational + Live Performance', 'Summer 2017 · Saugatuck, MI, USA'],
+    materials:
+      'Red button-up shirt, twigs, branches, wire, embroidery floss, cheetohs, red ribbon, toilet paper cores, wild flowers, red paint, found objects, hair extensions, comb, brush, white sheets, white body paint, white embroidered underwear, elastic rubber bands, scissors, clippers, chair, lagoon, hair : self’s and another’s synchronous 10 years of hair length',
+    credits: ['Performance documentation', 'Rosalba Breazeale'],
+  },
+  {
     slug: 'wild-thing',
     title: 'Wild Thing',
     year: '2016',
