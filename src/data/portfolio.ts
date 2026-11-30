@@ -73,6 +73,21 @@ export const works: Work[] = [
     ],
   },
   {
+    // 11/30: winter 2025, so after the 2026 series; 15 of the 33 pieces so far.
+    slug: 'face-your-erotic-innocence',
+    title: 'Face Your Erotic Innocence',
+    year: '2025',
+    count: 15,
+    cover: 1,
+    tint: '186 132 92',
+    details: ['33 Piece Series', 'Collage on book paper', 'Winter 2025 · Brooklyn, NY', '10 x 12 inches'],
+    credits: [
+      'Images sourced from',
+      'My Vermont Table · Recipes for All (Six) Seasons by Gesine Bullock-Prado',
+      'Children’s book · TBA',
+    ],
+  },
+  {
     slug: '28-day-cycle',
     title: '28 Day Cycle',
     year: '2024',
