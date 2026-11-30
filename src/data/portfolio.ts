@@ -207,6 +207,17 @@ export const works: Work[] = [
     captions: { 3: 'ink pen, marker, collage on paper' },
   },
   {
+    // 11/30: from her images; text from her Format page (after Handmade, as there).
+    slug: 'painting-sitting',
+    title: 'Painting Sitting',
+    year: '2018',
+    count: 15,
+    cover: 2,
+    tint: '196 120 140',
+    details: ['Life/Art', 'Summer 2018 – Present', 'Chicago, IL, USA', '78 x 96 inches'],
+    credits: ['In collaboration with', 'Sara Zalek'],
+  },
+  {
     slug: 'haircut-piece-part-ii',
     title: 'Haircut Piece Part II',
     year: '2019',
