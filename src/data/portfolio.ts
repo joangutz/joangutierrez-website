@@ -74,8 +74,8 @@ export const works: Work[] = [
   },
   {
     // 11/30: winter 2025, so after the 2026 series; all 33 pieces.
-    slug: 'face-your-erotic-innocence',
-    title: 'Face Your Erotic Innocence',
+    slug: 'facing-erotic-innocence', // 11/30, renamed (was Face Your Erotic Innocence)
+    title: 'Facing Erotic Innocence',
     year: '2025',
     count: 33,
     cover: 6, // 11/30, the client's choice: the pie on blue tiles

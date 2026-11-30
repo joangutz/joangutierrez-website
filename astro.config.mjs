@@ -55,6 +55,8 @@ export default defineConfig({
     '/resource/gift': to('/resources/#gift'),
     // 11/23: the portfolio's address, renamed at the client's request.
     ...oldPortfolio,
+    '/joangutierrez/artistportfolio/face-your-erotic-innocence': to(`${PF}/facing-erotic-innocence/`),
+    '/es/joangutierrez/artistportfolio/face-your-erotic-innocence': to(`/es${PF}/facing-erotic-innocence/`),
     '/joangutierrez/artistportfolio/the-cynicism-of-nourishment': to(`${PF}/nourish-to-soothe-the-cynic/`),
     '/es/joangutierrez/artistportfolio/the-cynicism-of-nourishment': to(`/es${PF}/nourish-to-soothe-the-cynic/`),
     '/joangutierrez': to(`${PF}/`),
