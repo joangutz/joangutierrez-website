@@ -1,0 +1,137 @@
+---
+import { langOf, linker, translator } from '../i18n';
+import PortfolioBar from './PortfolioBar.astro';
+
+/**
+ * The portfolio's Info (11/30), after her Format site's Info page: how to
+ * reach her, her practice, and who made the work's images.
+ */
+const L = linker(Astro.url);
+const tr = translator(Astro.url);
+const es = langOf(Astro.url) === 'es';
+const credits: { role: string; names: { name: string; href?: string }[] }[] = [
+  { role: tr('All original artwork'), names: [{ name: 'Joan Gutiérrez' }] },
+  { role: tr('Photography'), names: [{ name: 'Joan Gutiérrez' }, { name: 'Camille Lacadee', href: 'https://www.camillelacadee.com' }] },
+  { role: tr('Cinematography and editing, Hanging From the Earth'), names: [{ name: 'Camille Lacadee', href: 'https://www.camillelacadee.com' }] },
+  { role: tr('Website design'), names: [{ name: 'Joan Gutiérrez' }] },
+  { role: tr('Website development'), names: [{ name: 'Stu Pender', href: 'https://beingsound.studio' }] },
+];
+---
+
+<article class="pi" data-pi data-portfolio>
+  <PortfolioBar />
+  <div class="pi-inner">
+    <a class="pi-back" href={L('/joangutierrez/artistportfolio/')} aria-label={tr('Artist Portfolio')}><svg viewBox="0 0 64 12" width="64" height="12" aria-hidden="true"><path d="M63 6H1.5M7 1 1.5 6 7 11" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1 class="visually-hidden">Info · Joan Gutiérrez</h1>
+
+    <section class="pi-block">
+      <h2 class="pi-label">{tr('Contact')}</h2>
+      <p><a href="mailto:joankgutz@gmail.com">joankgutz@gmail.com</a></p>
+      <p><a href={L('/')}>{es ? 'Mi práctica de sexología somática · Ma Somatrix' : 'My somatic sexology practice · Ma Somatrix'}</a></p>
+    </section>
+
+    <section class="pi-block">
+      <h2 class="pi-label">{tr('Credits')}</h2>
+      <dl class="pi-credits">
+        {credits.map((c) => (
+          <div>
+            <dt>{c.role}</dt>
+            <dd>
+              {c.names.map((n, k) => (
+                <>
+                  {k > 0 && ' & '}
+                  {n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer">{n.name}</a> : n.name}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</article>
+
+<style is:global>
+  body:has([data-pi]) {
+    background: #f7f6f3;
+  }
+</style>
+
+<style>
+  .pi {
+    color: #3a3633;
+    min-height: 70svh;
+  }
+
+  .pi-inner {
+    max-width: 40rem;
+    padding: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + clamp(2.5rem, 8vh, 5rem)) clamp(1.5rem, 5vw, 5rem) clamp(4rem, 12vh, 7rem);
+  }
+
+  .pi-back {
+    display: inline-block;
+    margin-bottom: 3rem;
+    color: #8a8580;
+  }
+
+  .pi-back:hover,
+  .pi-back:focus-visible {
+    color: #3a3633;
+  }
+
+  .pi-back svg {
+    display: block;
+    width: 4rem;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pi-block + .pi-block {
+    margin-top: 3rem;
+  }
+
+  .pi-label {
+    margin: 0 0 1.1rem;
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8a8580;
+  }
+
+  .pi p,
+  .pi-credits {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .pi a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .pi-back {
+    text-decoration: none !important;
+  }
+
+  .pi-credits div + div {
+    margin-top: 0.9rem;
+  }
+
+  .pi-credits dt {
+    font-family: var(--font-label);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a8580;
+  }
+
+  .pi-credits dd {
+    margin: 0.15rem 0 0;
+  }
+</style>

@@ -46,6 +46,13 @@ const cover = (slug: string, n: number) => {
         <span class="pf-about-kicker">{tr('about the artist')}</span>
       </a>
     </li>
+    {/* Info, the last step: contact and credits (11/30). */}
+    <li class="pf-item pf-about pf-info">
+      <a class="pf-work pf-about-link" href={L('/joangutierrez/artistportfolio/info/')} data-pf-work>
+        <span class="pf-about-word">Info</span>
+        <span class="pf-about-kicker">{tr('contact + credits')}</span>
+      </a>
+    </li>
   </ul>
 </div>
 
@@ -163,6 +170,15 @@ const cover = (slug: string, n: number) => {
     text-align: right;
     padding-right: clamp(1.5rem, 8vw, 8rem);
     text-decoration: none;
+  }
+
+  /* Info sits directly below Joan Gutiérrez, in the same column (11/30). */
+  .pf-item.pf-info {
+    align-self: flex-end;
+  }
+
+  .pf-info .pf-about-link {
+    padding-top: 4vw;
   }
 
   .pf-about-word {

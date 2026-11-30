@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PortfolioInfo from '../../../components/PortfolioInfo.astro';
+import { crumbs } from '../../../seo';
+import { langOf } from '../../../i18n';
+
+const es = langOf(Astro.url) === 'es';
+---
+
+<Base title="Info — Joan Gutiérrez" description={es ? 'Contacto y créditos del portafolio artístico de Joan Gutiérrez.' : 'Contact and credits for the artist portfolio of Joan Gutiérrez.'} schema={[crumbs('Info', `${es ? '/es' : ''}/joangutierrez/artistportfolio/info/`)]} plainClose>
+  <PortfolioInfo />
+</Base>
